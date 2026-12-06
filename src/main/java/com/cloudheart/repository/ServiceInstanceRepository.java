@@ -9,10 +9,7 @@ public interface ServiceInstanceRepository {
 
   boolean insertIfAbsent(ServiceInstance instance);
 
-  Optional<ServiceInstance> findById(
-      String serviceId,
-      String instanceId
-  );
+  Optional<ServiceInstance> findById( String serviceId, String instanceId);
 
-  List<ServiceInstance> findAll();
+  List<ServiceInstance> findAllByServiceId(String serviceId);
 }

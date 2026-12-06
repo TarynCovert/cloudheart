@@ -27,16 +27,6 @@ public class HeartbeatService {
 
   public void registerHeartbeat(Heartbeat heartbeat) {
 
-    if (heartbeat == null
-      || heartbeat.serviceId() == null
-      || heartbeat.serviceId().isBlank()
-      || heartbeat.instanceId() == null
-      || heartbeat.instanceId().isBlank()
-      || heartbeat.timestamp() == null) {
-
-      throw new IllegalArgumentException("Invalid heartbeat");
-    }
-
     String serviceId = heartbeat.serviceId();
     if (serviceRegistry.getById(serviceId).isEmpty()) {
       throw new IllegalArgumentException("Service is not registered");

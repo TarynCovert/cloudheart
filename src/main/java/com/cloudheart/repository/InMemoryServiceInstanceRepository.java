@@ -45,7 +45,11 @@ public class InMemoryServiceInstanceRepository
     }
 
     @Override
-    public List<ServiceInstance> findAll() {
-        return List.copyOf(instances.values());
+    public List<ServiceInstance> findAllByServiceId(String serviceId) {
+
+        return instances.values()
+            .stream()
+            .filter(instance -> instance.serviceId().equals(serviceId))
+            .toList();
     }
 }

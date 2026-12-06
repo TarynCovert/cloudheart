@@ -47,7 +47,6 @@ public class AlertRuleService {
       throw new IllegalArgumentException("Service is not registered");
     }
 
-
     String id = UUID.randomUUID().toString();
 
     AlertRule rule = new AlertRule(
