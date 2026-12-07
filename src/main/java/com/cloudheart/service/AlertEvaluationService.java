@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-
+//Does this measurement break any configured rules?
 @Service
 public class AlertEvaluationService {
   private final AlertRuleRepository ruleRepository;

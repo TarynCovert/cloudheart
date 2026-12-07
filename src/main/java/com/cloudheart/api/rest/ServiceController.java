@@ -87,7 +87,6 @@ public class ServiceController {
   // Get all Services
   @GetMapping
   public ResponseEntity<List<MonitoredService>> getAllServices() {
-
     return ResponseEntity.ok(serviceRegistry.getAll());
   }
 

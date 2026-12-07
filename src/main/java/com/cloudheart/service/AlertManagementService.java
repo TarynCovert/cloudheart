@@ -13,6 +13,9 @@ import com.cloudheart.model.AlertStatus;
 import com.cloudheart.model.RuleViolation;
 import com.cloudheart.repository.AlertRepository;
 
+
+// Given these violations, should we create alerts, and how do we manage their lifecycle?
+
 @Service
 public class AlertManagementService {
   private final AlertRepository alertRepository;
