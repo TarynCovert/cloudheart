@@ -5,8 +5,9 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
-import com.cloudheart.api.dto.CreateAlertRuleRequest;
 import com.cloudheart.model.AlertRule;
+import com.cloudheart.model.AlertSeverity;
+import com.cloudheart.model.ComparisonOperator;
 import com.cloudheart.repository.AlertRuleRepository;
 import com.cloudheart.validation.MetricDefinitions;
 
@@ -22,27 +23,20 @@ public class AlertRuleService {
     this.alertRuleRepository = alertRepository;
   }
 
-  public AlertRule create(CreateAlertRuleRequest request) {
+  public AlertRule create(
+          String serviceId,
+          String metricName,
+          double threshold,
+          ComparisonOperator operator,
+          AlertSeverity severity,
+          boolean enabled) {
 
-    if (request == null
-        || request.serviceId() == null
-        || request.serviceId().isBlank()
-        || request.metricName() == null
-        || request.metricName().isBlank()
-        || !Double.isFinite(request.threshold())
-        || request.operator() == null
-        || request.severity() == null) {
-
-      throw new IllegalArgumentException("Invalid alert rule");
-    }
-
-    if (!MetricDefinitions.isSupportedMetric(request.metricName())) {
+    if (!MetricDefinitions.isSupportedMetric(metricName)) {
       throw new IllegalArgumentException(
-        "Unsupported metric: " + request.metricName()
+        "Unsupported metric: " + metricName
       );
     }
 
-    String serviceId = request.serviceId();
     if (serviceRegistry.getById(serviceId).isEmpty()) {
       throw new IllegalArgumentException("Service is not registered");
     }
@@ -51,14 +45,13 @@ public class AlertRuleService {
 
     AlertRule rule = new AlertRule(
       id,
-      request.serviceId(),
-      request.metricName(),
-      request.threshold(),
-      request.operator(),
-      request.severity(),
-      request.enabled()
+      serviceId,
+      metricName,
+      threshold,
+      operator,
+      severity,
+      enabled
     );
-
     alertRuleRepository.save(rule);
 
     return rule;
@@ -72,3 +65,5 @@ public class AlertRuleService {
     return alertRuleRepository.findAll();
   }
 }
+
+
